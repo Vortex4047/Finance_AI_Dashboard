@@ -157,6 +157,23 @@
   animation: scaleIn 0.5s ease forwards;
 }
 
+.burn-scroll-overlay {
+  background:
+    radial-gradient(65% 55% at 50% 22%, rgba(255, 180, 72, 0.26), rgba(255, 180, 72, 0) 72%),
+    radial-gradient(58% 46% at 50% 88%, rgba(255, 110, 0, 0.22), rgba(255, 110, 0, 0) 76%);
+  mix-blend-mode: screen;
+  filter: blur(12px) saturate(125%);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burn-scroll-overlay {
+    opacity: 0.18 !important;
+    transform: none !important;
+  }
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

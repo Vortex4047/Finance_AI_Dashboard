@@ -53,25 +53,18 @@ interface DropdownProps {
   isActive: boolean;
   isOpen: boolean;
   onToggle: () => void;
-  onClose: () => void;
+  onItemSelect: () => void;
+  containerRef?: React.RefObject<HTMLDivElement | null>;
 }
 
-const NavDropdown: React.FC<DropdownProps> = ({ label, icon: Icon, items, isActive, isOpen, onToggle, onClose }) => {
-  const ref = useRef<HTMLDivElement>(null);
-
-  // Close on outside click
-  useEffect(() => {
-    const handleClick = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) onClose();
-    };
-    document.addEventListener('mousedown', handleClick);
-    return () => document.removeEventListener('mousedown', handleClick);
-  }, [onClose]);
-
+const NavDropdown: React.FC<DropdownProps> = ({ label, icon: Icon, items, isActive, isOpen, onToggle, onItemSelect, containerRef }) => {
   return (
-    <div ref={ref} className="relative">
+    <div ref={containerRef} className="relative">
       <button
+        type="button"
         onClick={onToggle}
+        aria-haspopup="menu"
+        aria-expanded={isOpen}
         className={`flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium rounded-full border transition-all ${isActive ? ACTIVE_CLASS : DEFAULT_CLASS}`}
       >
         <Icon size={15} />
@@ -85,7 +78,7 @@ const NavDropdown: React.FC<DropdownProps> = ({ label, icon: Icon, items, isActi
             <Link
               key={to}
               to={to}
-              onClick={onClose}
+              onClick={onItemSelect}
               className={`flex items-center gap-3 px-4 py-2.5 hover:bg-white/10 transition-all text-sm text-white ${
                 idx === 0 ? 'pt-3' : ''
               } ${idx === items.length - 1 ? 'pb-3' : ''}`}
@@ -105,12 +98,41 @@ export const Header: React.FC<HeaderProps> = ({ onOpenChat }) => {
   const currentView = location.pathname;
   const [openDropdown, setOpenDropdown] = useState<'manage' | 'tools' | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const manageRef = useRef<HTMLDivElement>(null);
+  const toolsRef = useRef<HTMLDivElement>(null);
 
   // Close dropdowns on route change
   useEffect(() => {
     setOpenDropdown(null);
     setMobileMenuOpen(false);
   }, [currentView]);
+
+  // One robust outside-click handler for both desktop dropdowns.
+  useEffect(() => {
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (!target) return;
+
+      const clickedManage = manageRef.current?.contains(target);
+      const clickedTools = toolsRef.current?.contains(target);
+      if (!clickedManage && !clickedTools) {
+        setOpenDropdown(null);
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpenDropdown(null);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, []);
 
   const isManageActive = MANAGE_LINKS.some(l => l.to === currentView);
   const isToolsActive  = TOOLS_LINKS.some(l => l.to === currentView);
@@ -156,7 +178,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenChat }) => {
             isActive={isManageActive}
             isOpen={openDropdown === 'manage'}
             onToggle={() => toggle('manage')}
-            onClose={() => setOpenDropdown(null)}
+            onItemSelect={() => setOpenDropdown(null)}
+            containerRef={manageRef}
           />
 
           <NavDropdown
@@ -166,7 +189,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenChat }) => {
             isActive={isToolsActive}
             isOpen={openDropdown === 'tools'}
             onToggle={() => toggle('tools')}
-            onClose={() => setOpenDropdown(null)}
+            onItemSelect={() => setOpenDropdown(null)}
+            containerRef={toolsRef}
           />
         </nav>
 
