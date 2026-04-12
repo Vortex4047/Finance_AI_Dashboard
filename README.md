@@ -66,45 +66,45 @@ classDef context fill:#06b6d4,stroke:#ffffff,stroke-width:2px,color:#ffffff
 classDef ai fill:#a855f7,stroke:#ffffff,stroke-width:2px,color:#ffffff
 classDef storage fill:#22c55e,stroke:#ffffff,stroke-width:2px,color:#ffffff
 
-%% ==== USER LAYER ====
+%% ==== USER ====
 User((User))
 
-%% ==== FRONTEND LAYER ====
-subgraph Frontend Layer
+%% ==== FRONTEND ====
+subgraph Frontend_Layer
     App[React Frontend Application]:::ui
-    UIComp[UI Components (Dashboard, Charts, Forms)]:::ui
+    UIComp[UI Components - Dashboard Charts Forms]:::ui
     AIChat[AI Chat Interface]:::ai
 end
 
-%% ==== STATE MANAGEMENT ====
-subgraph State Management Layer
+%% ==== STATE ====
+subgraph State_Management
     Context[React Context Providers]:::context
     
-    subgraph Context Modules
-        FinanceState[Finance Context<br/>(Budgets, Transactions)]
-        CurrencyState[Currency Context<br/>(INR Formatting)]
-        ThemeState[Theme Context<br/>(Dark / Light Mode)]
+    subgraph Context_Modules
+        FinanceState[Finance Context - Budgets and Transactions]
+        CurrencyState[Currency Context - INR Formatting]
+        ThemeState[Theme Context - Dark Light Mode]
     end
 end
 
-%% ==== AI LAYER ====
-subgraph AI Processing Layer
-    PromptEngine[Prompt Builder<br/>(Injects User + Context Data)]:::ai
+%% ==== AI ====
+subgraph AI_Layer
+    PromptEngine[Prompt Builder - Inject Context Data]:::ai
     OllamaService[Ollama API Service]:::ai
     Ollama[Local LLM via Ollama]:::ai
 end
 
 %% ==== STORAGE ====
-subgraph Persistence Layer
+subgraph Persistence_Layer
     LocalStorage[(Browser LocalStorage)]:::storage
 end
 
-%% ==== CONNECTIONS ====
+%% ==== FLOW ====
 User -->|Interacts| App
 App --> UIComp
 App --> AIChat
 
-App -->|Reads/Writes State| Context
+App -->|Reads Writes State| Context
 Context --> FinanceState
 Context --> CurrencyState
 Context --> ThemeState
@@ -112,7 +112,7 @@ Context --> ThemeState
 FinanceState -->|Persist Data| LocalStorage
 ThemeState -->|Persist Preferences| LocalStorage
 
-AIChat -->|User Query + Context| PromptEngine
+AIChat -->|User Query with Context| PromptEngine
 PromptEngine --> OllamaService
 OllamaService -->|POST /v1/chat| Ollama
 Ollama -->|Response| AIChat
