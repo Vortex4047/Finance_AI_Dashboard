@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { ChevronRight, ChevronLeft, Check, Wallet, Target, TrendingUp, Bell } from 'lucide-react';
+import { useCurrency } from '../context/CurrencyContext';
 
 interface OnboardingProps {
     onComplete: () => void;
 }
 
 export const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
+    const { getCurrencySymbol } = useCurrency();
     const [step, setStep] = useState(0);
     const [userData, setUserData] = useState({
         monthlyIncome: '',
@@ -99,14 +101,16 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
                 {/* Form Fields */}
                 {currentStep.field === 'monthlyIncome' && (
                     <div className="mb-8 animate-slide-up">
-                        <label className="block text-sm font-medium text-gray-300 mb-2">Monthly Income</label>
+                        <label htmlFor="monthlyIncome" className="block text-sm font-medium text-gray-300 mb-2">Monthly Income</label>
                         <div className="relative">
-                            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">$</span>
+                            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true">{getCurrencySymbol()}</span>
                             <input
+                                id="monthlyIncome"
+                                name="monthlyIncome"
                                 type="number"
                                 value={userData.monthlyIncome}
                                 onChange={(e) => setUserData({ ...userData, monthlyIncome: e.target.value })}
-                                placeholder="5000"
+                                placeholder="50000"
                                 className="w-full pl-8 pr-4 py-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/50 text-lg"
                             />
                         </div>
@@ -115,17 +119,21 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
 
                 {currentStep.field === 'savingsGoal' && (
                     <div className="mb-8 animate-slide-up">
-                        <label className="block text-sm font-medium text-gray-300 mb-2">Monthly Savings Goal</label>
+                        <label htmlFor="monthlySavings" className="block text-sm font-medium text-gray-300 mb-2">Monthly Savings Goal</label>
                         <div className="relative">
-                            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">$</span>
+                            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true">{getCurrencySymbol()}</span>
                             <input
+                                id="monthlySavings"
+                                name="monthlySavings"
                                 type="number"
                                 value={userData.savingsGoal}
                                 onChange={(e) => setUserData({ ...userData, savingsGoal: e.target.value })}
-                                placeholder="1000"
+                                placeholder="10000"
+                                aria-describedby="monthlySavingsHelp"
                                 className="w-full pl-8 pr-4 py-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/50 text-lg"
                             />
                         </div>
+                        <p id="monthlySavingsHelp" className="mt-2 text-xs text-gray-400">Enter your target monthly savings amount.</p>
                         <div className="mt-4">
                             <label className="block text-sm font-medium text-gray-300 mb-2">Risk Tolerance</label>
                             <div className="grid grid-cols-3 gap-2">

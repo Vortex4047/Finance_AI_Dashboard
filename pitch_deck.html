@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Mentor AI - Pitch Deck</title>
+
+    <!-- Fontshare fonts for Neon Cyber theme -->
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700,400&f[]=satoshi@400,500,700&display=swap">
+
+    <style>
+        /* ===========================================
+           CSS CUSTOM PROPERTIES (Neon Cyber Theme)
+           =========================================== */
+        :root {
+            --bg-primary: #0a0f1c;
+            --bg-secondary: #0d162a;
+            --text-primary: #ffffff;
+            --text-secondary: #9ca3af;
+            --accent: #00ffcc;
+            --accent-two: #a855f7;  /* Purple */
+            --accent-glow: rgba(0, 255, 204, 0.3);
+
+            --font-display: 'Clash Display', sans-serif;
+            --font-body: 'Satoshi', sans-serif;
+            
+            --title-size: clamp(2.5rem, 6vw, 5rem);
+            --h2-size: clamp(1.5rem, 4vw, 3.5rem);
+            --h3-size: clamp(1.2rem, 3vw, 2.5rem);
+            --body-size: clamp(0.9rem, 1.5vw, 1.25rem);
+            
+            --slide-padding: clamp(2rem, 5vw, 5rem);
+            --content-gap: clamp(1.2rem, 3vw, 2.5rem);
+            
+            --duration-normal: 0.6s;
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ===========================================
+           VIEWPORT FITTING: MANDATORY BASE STYLES
+           =========================================== */
+        html, body { 
+            height: 100%; 
+            overflow-x: hidden; 
+            background: var(--bg-primary); 
+            color: var(--text-primary); 
+            font-family: var(--font-body); 
+        }
+        
+        html { 
+            scroll-snap-type: y mandatory; 
+            scroll-behavior: smooth; 
+        }
+        
+        .slide { 
+            width: 100vw; 
+            height: 100vh; 
+            height: 100dvh; 
+            overflow: hidden; 
+            scroll-snap-align: start; 
+            display: flex; 
+            flex-direction: column; 
+            position: relative; 
+        }
+        
+        .slide-content { 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            max-height: 100%; 
+            overflow: hidden; 
+            padding: var(--slide-padding); 
+        }
+        
+        .card, .container, .content-box { 
+            max-width: min(90vw, 1200px); 
+            max-height: min(80vh, 800px); 
+            margin: 0 auto; 
+            width: 100%; 
+        }
+        
+        /* Typography */
+        h1, h2, h3 { 
+            font-family: var(--font-display); 
+            line-height: 1.1; 
+            margin-bottom: var(--content-gap); 
+        }
+        
+        h1 { 
+            font-size: var(--title-size); 
+            background: linear-gradient(135deg, #fff 0%, #00ffcc 100%); 
+            -webkit-background-clip: text; 
+            background-clip: text;
+            -webkit-text-fill-color: transparent; 
+        }
+        
+        h2 { 
+            font-size: var(--h2-size); 
+            color: #fff; 
+        }
+        
+        h3 { 
+            font-size: var(--h3-size); 
+            color: var(--accent); 
+        }
+        
+        /* Layout elements */
+        .feature-list, .bullet-list { 
+            gap: clamp(0.5rem, 1.5vh, 1.5rem); 
+            display: flex; 
+            flex-direction: column; 
+            list-style: none; 
+            padding: 0; 
+        }
+        
+        .feature-list li, .bullet-list li { 
+            font-size: var(--body-size); 
+            line-height: 1.5; 
+            color: var(--text-secondary); 
+            display: flex; 
+            align-items: flex-start; 
+            gap: 1rem; 
+        }
+        
+        .feature-list li::before, .bullet-list li::before { 
+            content: '→'; 
+            color: var(--accent); 
+            font-weight: bold; 
+        }
+        
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); 
+            gap: clamp(1rem, 2vw, 2rem); 
+        }
+        
+        img, .image-container { 
+            max-width: 100%; 
+            max-height: min(50vh, 400px); 
+            object-fit: contain; 
+        }
+        
+        /* ===========================================
+           NEON CYBER THEME STYLES
+           =========================================== */
+        .grid-bg {
+            position: absolute; 
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-size: 50px 50px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 255, 204, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 204, 0.05) 1px, transparent 1px);
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        
+        .slide.visible .grid-bg { 
+            opacity: 1; 
+        }
+
+        .neon-card {
+            background: rgba(13, 22, 42, 0.6);
+            border: 1px solid rgba(0, 255, 204, 0.2);
+            border-radius: 12px;
+            padding: clamp(1rem, 3vh, 2rem);
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .neon-accent { 
+            color: var(--accent); 
+            text-shadow: 0 0 10px var(--accent-glow); 
+        }
+        
+        .purple-accent { 
+            color: var(--accent-two); 
+            text-shadow: 0 0 10px rgba(168, 85, 247, 0.3); 
+        }
+
+        /* ===========================================
+           ANIMATIONS (Scroll triggered)
+           =========================================== */
+        .reveal { 
+            opacity: 0; 
+            transform: translateY(30px); 
+            transition: opacity var(--duration-normal) var(--ease-out-expo), 
+                        transform var(--duration-normal) var(--ease-out-expo); 
+        }
+        
+        .slide.visible .reveal { 
+            opacity: 1; 
+            transform: translate(0, 0); 
+        }
+        
+        .reveal:nth-child(1) { transition-delay: 0.1s; }
+        .reveal:nth-child(2) { transition-delay: 0.2s; }
+        .reveal:nth-child(3) { transition-delay: 0.3s; }
+        .reveal:nth-child(4) { transition-delay: 0.4s; }
+        .reveal:nth-child(5) { transition-delay: 0.5s; }
+
+        /* ===========================================
+           UI CONTROLS (Dots & Progress bar)
+           =========================================== */
+        .progress-bar-container { 
+            position: fixed; 
+            top: 0; left: 0; right: 0; 
+            height: 3px; 
+            background: rgba(255,255,255,0.05); 
+            z-index: 100; 
+        }
+        
+        .progress-bar { 
+            height: 100%; 
+            background: var(--accent); 
+            width: 0%; 
+            transition: width 0.3s ease; 
+            box-shadow: 0 0 10px var(--accent); 
+        }
+        
+        .nav-dots { 
+            position: fixed; 
+            right: 20px; top: 50%; 
+            transform: translateY(-50%); 
+            display: flex; flex-direction: column; 
+            gap: 10px; z-index: 100; 
+        }
+        
+        .dot { 
+            width: 8px; height: 8px; 
+            border-radius: 50%; 
+            background: rgba(255,255,255,0.2); 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+        }
+        
+        .dot.active { 
+            background: var(--accent); 
+            box-shadow: 0 0 8px var(--accent); 
+            transform: scale(1.5); 
+        }
+        
+        /* Responsive Overrides */
+        @media (max-width: 600px) {
+            .grid { grid-template-columns: 1fr; }
+            .nav-dots { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Global Controls -->
+    <div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+    <nav class="nav-dots" id="navDots"></nav>
+
+    <!-- ================================================== -->
+    <!-- Slide 1: Title -->
+    <!-- ================================================== -->
+    <section class="slide title-slide" id="slide-1">
+        <div class="grid-bg"></div>
+        <div class="slide-content" style="align-items: center; text-align: center;">
+            <div class="container reveal">
+                <h1>Finance Mentor AI</h1>
+                <p class="subtitle" style="font-size: var(--h3-size); color: var(--text-secondary); margin-bottom: 2rem;">
+                    The Private, AI-Powered Personal Finance Suite
+                </p>
+                <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;" class="reveal">
+                    <span style="padding: 0.5rem 1rem; border: 1px solid var(--accent); color: var(--accent); border-radius: 30px; font-size: 0.9rem;">100% Offline</span>
+                    <span style="padding: 0.5rem 1rem; border: 1px solid var(--accent-two); color: var(--accent-two); border-radius: 30px; font-size: 0.9rem;">India-First</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- Slide 2: Problem Statement -->
+    <!-- ================================================== -->
+    <section class="slide" id="slide-2">
+        <div class="grid-bg"></div>
+        <div class="slide-content">
+            <div class="container content-box">
+                <h2 class="reveal">The <span class="purple-accent">Problem</span></h2>
+                <div class="grid">
+                    <div class="neon-card reveal">
+                        <h3>Fragmented Data</h3>
+                        <p style="color: var(--text-secondary);">Managing expenses, tracking bills, analyzing credit scores, and tax planning across 5+ disconnected apps creates immense friction.</p>
+                    </div>
+                    <div class="neon-card reveal">
+                        <h3>Privacy Risks</h3>
+                        <p style="color: var(--text-secondary);">Connecting bank accounts to cloud services exposes deeply personal financial data to third-party data mining and breaches.</p>
+                    </div>
+                    <div class="neon-card reveal">
+                        <h3>Passive Tools</h3>
+                        <p style="color: var(--text-secondary);">Charts and ledgers just tell you what happened historically, failing to provide actionable, intelligent advice for the future.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- Slide 3: The Solution -->
+    <!-- ================================================== -->
+    <section class="slide" id="slide-3">
+        <div class="slide-content">
+            <div class="container content-box">
+                <h2 class="reveal">Our <span class="neon-accent">Solution</span></h2>
+                <p class="reveal" style="font-size: var(--body-size); margin-bottom: 2rem; color: var(--text-secondary);">
+                    A completely client-side application empowering users with full control over their financial picture.
+                </p>
+                <ul class="feature-list reveal">
+                    <li><strong>All-in-One Dashboard:</strong> Track wallets, recurring bills, debts, assets, and liabilities comprehensively.</li>
+                    <li><strong>AI Mentorship:</strong> Contextual financial advice powered by local Large Language Models (Ollama integrations).</li>
+                    <li><strong>Zero Cloud Dependency:</strong> All state saved securely to browser LocalStorage. Data never leaves your device.</li>
+                    <li><strong>Built for India:</strong> Preloaded with the Indian Tax regimes (FY 25-26), EMIs, and INR formatting constraints natively.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- Slide 4: AI Mentorship -->
+    <!-- ================================================== -->
+    <section class="slide" id="slide-4">
+        <div class="grid-bg"></div>
+        <div class="slide-content" style="align-items: center; text-align: center;">
+            <div class="container">
+                <h2 class="reveal">Ollama + Local LLMs</h2>
+                <div class="neon-card reveal" style="text-align: left; margin-bottom: 2rem; display: inline-block;">
+                    <p style="font-family: monospace; color: var(--text-secondary);">&gt; Injecting Personal Context...</p>
+                    <p style="color: var(--accent); margin-top: 1rem;">
+                        - Last 10 Recent Transactions<br>
+                        - Active Spending Budgets<br>
+                        - Progress on Savings Goals
+                    </p>
+                </div>
+                <p class="reveal" style="font-size: var(--body-size); color: var(--text-secondary)">
+                    By leveraging <span class="neon-accent">llama3.2</span> locally, we eliminate external API costs while keeping the AI natively context-aware.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- Slide 5: Features Matrix -->
+    <!-- ================================================== -->
+    <section class="slide" id="slide-5">
+        <div class="slide-content">
+            <div class="container content-box">
+                <h2 class="reveal">15+ Distinct <span class="neon-accent">Features</span></h2>
+                <div class="grid">
+                    <ul class="feature-list reveal">
+                        <li><strong>Wallet & Budgets:</strong> Core transaction tracking and category limits.</li>
+                        <li><strong>Analytics:</strong> Spending trends and Recharts visualisations.</li>
+                        <li><strong>Investment Portfolio:</strong> Stocks, Crypto, ETFs, Bonds.</li>
+                        <li><strong>Tax Planner:</strong> Old vs New Regime direct comparison.</li>
+                    </ul>
+                    <ul class="feature-list reveal">
+                        <li><strong>EMI Calculator:</strong> Generated Amortisation schedules.</li>
+                        <li><strong>Credit Score:</strong> Factor-wise breakdown & monitoring.</li>
+                        <li><strong>Net Worth Tracker:</strong> Assets minus liabilities view.</li>
+                        <li><strong>Printable Reports:</strong> Single-click holistic HTML report generation.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- Slide 6: Architecture / Tech Stack -->
+    <!-- ================================================== -->
+    <section class="slide" id="slide-6">
+        <div class="slide-content">
+            <div class="container">
+                <h2 class="reveal">Technical <span class="purple-accent">Architecture</span></h2>
+                <div class="grid">
+                    <div class="neon-card reveal">
+                        <h3 style="margin-bottom: 1rem; font-size: var(--body-size)">Frontend</h3>
+                        <p style="color: var(--text-secondary); font-size: clamp(0.8rem, 1vw, 1rem)">
+                            - React 19.2<br>
+                            - TypeScript<br>
+                            - Vite 6.2<br>
+                            - TailwindCSS & Framer Motion
+                        </p>
+                    </div>
+                    <div class="neon-card reveal">
+                        <h3 style="margin-bottom: 1rem; font-size: var(--body-size)">AI Engine</h3>
+                        <p style="color: var(--text-secondary); font-size: clamp(0.8rem, 1vw, 1rem)">
+                            - Ollama local server<br>
+                            - OpenAI-compatible REST API<br>
+                            - Custom prompt engineering layers
+                        </p>
+                    </div>
+                    <div class="neon-card reveal">
+                        <h3 style="margin-bottom: 1rem; font-size: var(--body-size)">Data Persistence</h3>
+                        <p style="color: var(--text-secondary); font-size: clamp(0.8rem, 1vw, 1rem)">
+                            - React Context API state<br>
+                            - LocalStorage hooks<br>
+                            - Zero backend architecture
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- Slide 7: Closing -->
+    <!-- ================================================== -->
+    <section class="slide" id="slide-7">
+        <div class="grid-bg"></div>
+        <div class="slide-content" style="align-items: center; text-align: center;">
+            <div class="container reveal">
+                <h1 style="font-size: clamp(3rem, 8vw, 6rem)">Thank You</h1>
+                <p style="color: var(--text-secondary); font-size: var(--h3-size); margin-top: 2rem;">
+                    Finance Mentor AI is Deployment-Ready.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- JAVASCRIPT LOGIC -->
+    <!-- ================================================== -->
+    <script>
+        class SlidePresentation {
+            constructor() {
+                this.slides = document.querySelectorAll('.slide');
+                this.currentSlide = 0;
+                this.isScrolling = false;
+                
+                this.progressBar = document.getElementById('progressBar');
+                this.navDotsContainer = document.getElementById('navDots');
+                
+                this.setupNavDots();
+                this.setupIntersectionObserver();
+                this.setupKeyboardNav();
+                this.setupWheelNav();
+                
+                this.updateActiveState(0);
+            }
+
+            setupIntersectionObserver() {
+                const observerOptions = {
+                    root: null,
+                    rootMargin: '-10% 0px -10% 0px',
+                    threshold: 0.5
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            const index = Array.from(this.slides).indexOf(entry.target);
+                            this.currentSlide = index;
+                            this.updateActiveState(index);
+                        }
+                    });
+                }, observerOptions);
+
+                this.slides.forEach(slide => observer.observe(slide));
+                
+                // Force first slide visible immediately
+                setTimeout(() => {
+                    if (this.slides.length > 0) {
+                        this.slides[0].classList.add('visible');
+                    }
+                }, 100);
+            }
+
+            scrollToSlide(index) {
+                if (index >= 0 && index < this.slides.length) {
+                    this.isScrolling = true;
+                    this.slides[index].scrollIntoView({ behavior: 'smooth' });
+                    setTimeout(() => { this.isScrolling = false; }, 800);
+                }
+            }
+
+            setupKeyboardNav() {
+                document.addEventListener('keydown', (e) => {
+                    if (this.isScrolling) return;
+                    
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                        e.preventDefault();
+                        this.scrollToSlide(this.currentSlide + 1);
+                    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                        e.preventDefault();
+                        this.scrollToSlide(this.currentSlide - 1);
+                    }
+                });
+            }
+
+            setupWheelNav() {
+                // Throttles fast wheel scrolling
+                document.addEventListener('wheel', (e) => {
+                    if (this.isScrolling) {
+                        e.preventDefault();
+                    }
+                }, { passive: false });
+            }
+
+            setupNavDots() {
+                this.slides.forEach((_, index) => {
+                    const dot = document.createElement('div');
+                    dot.className = 'dot';
+                    dot.title = `Slide ${index + 1}`;
+                    dot.addEventListener('click', () => this.scrollToSlide(index));
+                    this.navDotsContainer.appendChild(dot);
+                });
+            }
+
+            updateActiveState(index) {
+                // Progress bar width
+                const progress = ((index + 1) / this.slides.length) * 100;
+                this.progressBar.style.width = `${progress}%`;
+
+                // Update active dot
+                const dots = document.querySelectorAll('.dot');
+                dots.forEach((dot, i) => {
+                    if (i === index) dot.classList.add('active');
+                    else dot.classList.remove('active');
+                });
+            }
+        }
+
+        // Initialize presentation on load
+        window.addEventListener('DOMContentLoaded', () => {
+            new SlidePresentation();
+        });
+    </script>
+</body>
+</html>

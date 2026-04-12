@@ -1,0 +1,700 @@
+================================================================================
+FINANCE MENTOR AI — COMPLETE PROJECT DOCUMENTATION
+For Pitch Deck Preparation | Version 1.0.0
+================================================================================
+
+PROJECT NAME      : Finance Mentor AI
+APP NAME (pkg)    : finance-mentor-ai
+VERSION           : 1.0.0
+LICENSE           : MIT
+TARGET REGION     : India (INR currency, Indian tax system)
+GITHUB REPO       : https://github.com/Vortex4047/pbl-project
+APP STATUS        : Fully functional, deployed-ready
+
+
+================================================================================
+SECTION 1: PROJECT OVERVIEW
+================================================================================
+
+Finance Mentor AI is a comprehensive, client-side personal finance management
+web application built for Indian users. It combines real-time financial tracking
+with an AI-powered chat assistant (Ollama / local LLMs) to give users
+personalised insights, budgeting advice, tax planning, investment tracking, and
+much more — all without any sensitive data leaving the device.
+
+KEY VALUE PROPOSITION:
+  - All data stays in the browser (localStorage) — zero privacy risk
+  - AI-powered insights powered by locally running LLMs via Ollama
+  - Covers the FULL personal finance lifecycle in one app (budget, invest, tax,
+    debt, EMI, credit score, bills, net worth)
+  - Built specifically for the Indian financial ecosystem (INR, Indian tax
+    regimes, Indian merchants in sample data)
+  - Premium glassmorphism UI with smooth animations
+
+
+================================================================================
+SECTION 2: TECH STACK
+================================================================================
+
+FRONTEND FRAMEWORK     : React 19.2.3
+LANGUAGE               : TypeScript ~5.8.2 (strict typing throughout)
+BUILD TOOL             : Vite 6.2.0 (fast HMR dev server, optimised prod builds)
+ROUTING                : React Router DOM 7.13.0 (lazy-loaded routes, suspense)
+CHARTING LIBRARY       : Recharts 3.6.0 (AreaChart, PieChart, BarChart)
+ANIMATIONS             : Framer Motion 12.38.0 (page transitions, parallax,
+                         scroll-driven effects)
+STYLING                : Tailwind CSS 3.4.17 + custom CSS (glassmorphism,
+                         neumorphic cards, gradient themes)
+ICONS                  : Lucide React 0.562.0
+STATE MANAGEMENT       : React Context API (3 contexts: Finance, Currency, Theme)
+AI INTEGRATION         : Ollama (local LLM server) via OpenAI-compatible endpoint
+                         at http://localhost:11434/v1
+AI MODELS SUPPORTED    : Any Ollama model (default: llama3.2:latest)
+CSS PREPROCESSOR       : PostCSS + Autoprefixer
+NODE REQUIREMENT       : >= 18.0.0
+NPM REQUIREMENT        : >= 9.0.0
+
+
+================================================================================
+SECTION 3: ALL FEATURES (Comprehensive List)
+================================================================================
+
+---- 3.1 CORE PAGES / ROUTES ----
+
+  /dashboard          → Main dashboard — financial overview, forecast chart,
+                        Financial Pulse score, AI insights, budgets, goals
+  /wallet             → Full transaction management — add, search, filter,
+                        export transactions
+  /planning           → Budget creation & savings goals tracking
+  /analytics          → Visual spending trends, insights, exportable reports
+  /recurring          → Manage recurring transactions / subscriptions
+  /debt               → Debt tracker — manage and strategise debt payoff
+  /investments        → Investment portfolio tracker (stocks, crypto, ETFs, bonds)
+  /net-worth          → Net worth tracker (assets vs liabilities)
+  /bills              → Bill reminders — never miss a payment
+  /tax-planner        → Indian tax planner (Old vs New Regime, FY 2025-26)
+  /credit-score       → Credit score monitor and improvement tracker
+  /emi-calculator     → EMI calculator with amortisation schedule
+  /currency-converter → Live multi-currency converter
+  /settings           → App settings, theme, profile
+
+
+---- 3.2 DASHBOARD FEATURES ----
+
+  - Spending Insights card at the top (category-wise breakdown)
+  - Financial Pulse: Radial score (0–1000), shows user's financial health
+    (e.g., 785/1000 — "top 5% of savers")
+  - Spending Forecast chart (Recharts AreaChart):
+      * 7D / 30D / 3M time range toggle
+      * Historical line + AI-predicted dashed extension
+      * Tooltip showing historical vs predicted data
+      * Projected end-of-period balance displayed
+  - AI Insight card: pattern detection ("spending heavily on Dining")
+    with deep-dive link to Analytics
+  - Recurring Bills summary card with total (₹1,204)
+  - Recent Transactions list (last 4, with icons and amounts)
+  - Active Budgets section (progress bars, % used, colour-coded)
+  - Savings Goals grid (2-col cards with progress bars)
+  - Daily Spending Widget (inline)
+  - Tip box: contextual smart tip ("Save ₹2K more/week to hit Goa Trip 2 months
+    early")
+
+
+---- 3.3 WALLET (TRANSACTION MANAGEMENT) ----
+
+  - View all transactions (paginated/scrollable)
+  - Add new transactions (merchant, amount, date, category, icon)
+  - Advanced filtering:
+      * Date range picker
+      * Amount range
+      * Category multi-select
+      * Keyword search on merchant name
+  - Transaction categories: Dining, Transport, Shopping, Entertainment,
+    Groceries, Travel, Electronics, Fashion, etc.
+  - Export transactions to CSV
+  - Auto-updates budget spent amounts when a new transaction is added
+
+
+---- 3.4 PLANNING (BUDGETS + SAVINGS GOALS) ----
+
+  - Create new budget categories with spending limits
+  - Visual progress bars (colour-coded: green/yellow/red)
+  - Create savings goals (name, target amount, icon, colour)
+  - Contribute towards savings goals — amount updates live
+  - Smart alerts when budget thresholds are crossed
+
+
+---- 3.5 ANALYTICS PAGE ----
+
+  - Spending trends over time (line/bar charts)
+  - Category-wise spending breakdown (pie chart)
+  - Spending Insights cards
+  - Budget comparison view (BudgetComparison component)
+  - Export full financial report:
+      * Opens a printable HTML report in a new tab
+      * Includes: Summary (income/spent/savings), Category breakdown table,
+        Budget status table, Recent transactions table, Savings goals table
+      * Print-friendly CSS with dark/light mode support
+
+
+---- 3.6 INVESTMENT PORTFOLIO ----
+
+  - Multi-asset class tracking: Stocks, Crypto, ETFs, Bonds
+  - Add investments: name, type, purchase price, current price, quantity
+  - Computes: Current Value, Gain/Loss (₹ and %), Portfolio Share (%)
+  - Portfolio distribution chart
+  - Overall P&L at a glance
+
+
+---- 3.7 NET WORTH TRACKER ----
+
+  - Add assets: bank accounts, property, vehicles, investments, etc.
+  - Add liabilities: loans, credit card debt, etc.
+  - Calculates Net Worth = Total Assets − Total Liabilities
+  - Visual summary cards
+
+
+---- 3.8 DEBT TRACKER ----
+
+  - Add multiple debts (name, principal, interest rate, monthly payment)
+  - Track remaining balance and payoff timeline
+  - Strategic suggestions (avalanche / snowball methods implicitly)
+  - Progress bars for each debt
+
+
+---- 3.9 BILL REMINDERS ----
+
+  - Add bills with due dates and amounts
+  - Status: Upcoming / Due Today / Overdue / Paid
+  - Colour-coded urgency
+  - Total monthly recurring bills summary
+  - Mark bills as paid
+
+
+---- 3.10 RECURRING TRANSACTIONS ----
+
+  - Manage subscriptions (Spotify, Netflix, etc.)
+  - Add recurring items: name, amount, frequency (weekly/monthly/yearly)
+  - Monthly recurring total calculation
+  - Edit or delete recurring entries
+
+
+---- 3.11 TAX PLANNER (INDIAN TAX SYSTEM) ----
+
+  - FY 2025-26 income tax calculations for India
+  - Old Regime vs New Regime side-by-side comparison
+  - Gross annual income input
+  - Section-wise deductions (Old Regime):
+      * Section 80C (up to ₹1.5L): PPF, ELSS, LIC, NSC
+      * Section 80D: Health insurance premium
+      * Section 80CCD(1B): NPS additional contribution (up to ₹50K)
+      * HRA exemption
+  - Auto-calculates: Taxable Income, Tax Liability, Effective Rate
+  - Recommends optimal regime
+  - Real-time recalculation as inputs change
+
+
+---- 3.12 CREDIT SCORE MONITOR ----
+
+  - Score display (300–900 CIBIL range)
+  - Radial gauge for visual score representation
+  - Score category: Poor / Fair / Good / Very Good / Excellent
+  - Factor-wise breakdown: Payment History, Credit Utilisation, Credit Age,
+    Credit Mix, New Inquiries
+  - Credit accounts tracking (credit cards, loans)
+  - Personalised improvement tips
+  - Score trend over time
+
+
+---- 3.13 EMI CALCULATOR ----
+
+  - Loan types: Home Loan, Car Loan, Personal Loan, Education Loan
+  - Interactive sliders for: Principal Amount, Interest Rate, Tenure (months)
+  - Real-time EMI calculation using standard formula
+  - Amortisation schedule (monthly breakdown of principal + interest)
+  - Charts: Principal vs Interest breakdown
+  - Total Interest Payable and Total Amount Payable summary
+
+
+---- 3.14 CURRENCY CONVERTER ----
+
+  - Convert between multiple world currencies (INR base)
+  - Live exchange rate display
+  - Swap source/target currencies
+  - Clean, calculator-style UI
+
+
+---- 3.15 AI CHAT ASSISTANT (FINANCE MENTOR) ----
+
+  - Floating chat button (desktop: bottom-right FAB with notification dot)
+  - Chat panel overlay (slide-in animation)
+  - Powered by locally running Ollama (any installed model)
+  - System prompt built from user's real financial data:
+      * Last 10 transactions
+      * Active budget status
+      * Savings goal progress
+  - Contextual, personalised responses
+  - Model selection dropdown (auto-detects available Ollama models)
+  - Persistent chat history (session)
+  - Friendly error messages if Ollama is not running
+  - 60-second timeout with user-friendly timeout message
+  - Emoji-rich responses for engagement
+
+
+---- 3.16 SPENDING ALERTS ----
+
+  - Smart spending alerts (SpendingAlerts component)
+  - Triggers when spending exceeds budget thresholds
+  - Customisable alert levels
+
+
+---- 3.17 ONBOARDING FLOW ----
+
+  - 4-step onboarding wizard for new users:
+      Step 1: Welcome screen
+      Step 2: Monthly income input (with currency symbol)
+      Step 3: Monthly savings goal + risk tolerance (Conservative/Moderate/Aggressive)
+      Step 4: Completion + "Get Started" CTA
+  - Progress bar showing current step
+  - Animated transitions between steps
+  - Skip option at any step
+  - Stores user preferences locally
+
+
+---- 3.18 NOTIFICATION CENTER ----
+
+  - In-app notification centre (bell icon in header)
+  - Bill due soon, budget exceeded, goal milestone notifications
+  - Unread badge count
+
+
+---- 3.19 DATA EXPORT / IMPORT ----
+
+  - Export financial data (DataExportImport component)
+  - Export transactions as CSV
+  - Export full financial report as printable HTML
+  - Import data from external sources
+
+
+---- 3.20 SETTINGS ----
+
+  - Theme toggle: Dark / Light / System
+  - Profile management
+  - Currency display settings
+  - Notification preferences
+  - Data management (clear, reset)
+
+
+---- 3.21 QUICK ACTIONS ----
+
+  - Quick Actions floating menu (QuickActions component)
+  - One-tap shortcuts: Add Transaction, View Reports, etc.
+
+
+================================================================================
+SECTION 4: UI / DESIGN SYSTEM
+================================================================================
+
+DESIGN LANGUAGE      : Glassmorphism + Neumorphism hybrid
+PRIMARY PALETTE      :
+  - Background      : Deep navy-blue (#1e5a8e → #2563a8 gradient)
+  - Primary         : Cyan (#22d3ee, #06b6d4)
+  - Secondary       : Blue (#3b82f6, #2563eb)
+  - Accent          : Purple (#a855f7) for AI elements
+  - Success         : Green (#22c55e)
+  - Warning         : Yellow (#eab308)
+  - Danger          : Red (#ef4444)
+
+GLASS PANEL CLASSES  :
+  - .glass-panel     : rgba white overlay + backdrop-blur + border
+  - .neumorphic-card : soft shadow depth card style
+
+ANIMATIONS           :
+  - animate-float / animate-float-delayed: floating 3D background blobs
+  - animate-scale-in: cards scaling in on mount
+  - animate-slide-in-left / right: directional slide-ins
+  - Framer Motion page transitions (opacity + Y axis, 300ms)
+  - Scroll-driven parallax (3 layers: slow/mid/fast)
+  - Scroll progress burn line (orange-red gradient at top of viewport)
+  - Hover micro-interactions: scale-105, border glow, colour transitions
+  - AnimatePresence for route exit/enter animations
+
+BACKGROUND           :
+  - Animated floating blobs (8 blobs, irregular border-radius)
+  - Radial gradient dot-grid pattern (40x40px, 5% opacity)
+  - Parallax scroll effect on all background layers
+
+TYPOGRAPHY           : System UI / Segoe UI (reports), Tailwind defaults app-wide
+ICONS                : Lucide React (fully tree-shakeable)
+RESPONSIVE           : Mobile-first, breakpoints: sm / md / lg / xl
+MOBILE MENU          : Dedicated MobileMenu component (bottom nav / drawer)
+
+
+================================================================================
+SECTION 5: ARCHITECTURE & HOW IT WORKS
+================================================================================
+
+---- 5.1 STATE MANAGEMENT ----
+
+Three React Contexts manage global state:
+
+1. FinanceContext (FinanceContext.tsx):
+   - state: transactions[], budgets[], savingsGoals[]
+   - Hydrates from localStorage on init; falls back to seed data in constants.ts
+   - Persists every state change to localStorage via useEffect
+   - Exposes: addTransaction, addBudget, addSavingsGoal,
+     updateBudgetSpent, updateSavingsGoalProgress
+   - addTransaction auto-calls updateBudgetSpent to keep budgets in sync
+
+2. CurrencyContext (CurrencyContext.tsx):
+   - Fixed to INR (Indian Rupees) for all financial data
+   - Provides formatCurrency() using Intl.NumberFormat('en-IN')
+   - Provides getCurrencySymbol() → '₹'
+   - Currency Converter page handles other currencies separately
+
+3. ThemeContext (ThemeContext.tsx):
+   - Manages dark/light/system theme
+   - Persisted to localStorage
+
+
+---- 5.2 ROUTING ARCHITECTURE ----
+
+- createBrowserRouter (React Router v7)
+- All routes are code-split via React.lazy() + Suspense
+- RouteLoader component shows loading fallback
+- RouteError component handles route-level errors
+- NotFound (404) catch-all route
+- Basename taken from import.meta.env.BASE_URL (Vite env var)
+- All routes are children of the root <App /> which wraps in <Layout />
+
+
+---- 5.3 AI INTEGRATION FLOW ----
+
+User sends message →
+geminiService.ts builds system prompt with user's financial snapshot →
+POST to http://localhost:11434/v1/chat/completions (Ollama OpenAI API) →
+Response streamed back (stream: false for simplicity) →
+60s timeout with AbortController →
+Result rendered in AIChat component
+
+Error handling:
+  - Timeout → shows ⏱️ timeout message
+  - Network/connection error → shows 🔌 "Ollama not running" message with
+    setup instructions
+  - Other errors → shows ⚠️ generic error
+
+Model auto-detection:
+  - fetchOllamaModels() queries http://localhost:11434/api/tags
+  - Returns list of locally available models
+  - Falls back to ["llama3.2:latest"] if API unreachable
+
+
+---- 5.4 DATA PERSISTENCE ----
+
+- All data stored in browser localStorage (no backend required)
+- Keys: 'transactions', 'budgets', 'savingsGoals'
+- Utility functions: readStorage<T>(), writeStorage() in utils/storage.ts
+- IDs generated client-side via generateId() in utils/id.ts
+- Seed data defined in constants.ts (Indian merchants, INR amounts)
+
+
+---- 5.5 FINANCIAL REPORT GENERATION ----
+
+generateReport() utility (utils/generateReport.ts):
+- Takes: transactions[], budgets[], savingsGoals[], formatCurrency fn
+- Computes: totalSpent, totalIncome (estimated), netSavings, category breakdown
+- Generates a fully self-contained HTML document
+- Opens in a new browser tab
+- Auto-triggers window.print() on load
+- Print-friendly CSS (light background for paper)
+- Sections: Summary cards, Category table, Budget table,
+  Transactions table, Goals table
+
+
+---- 5.6 EMI CALCULATION FORMULA ----
+
+  EMI = P × r × (1+r)^n / ((1+r)^n − 1)
+  Where:
+    P = Principal loan amount
+    r = Monthly interest rate (annual rate / 12 / 100)
+    n = Tenure in months
+
+  Amortisation table computed iteratively for each month.
+
+
+---- 5.7 TAX CALCULATION LOGIC (INDIAN) ----
+
+Old Regime slabs (FY 2025-26):
+  ₹0 – ₹2.5L       : 0%
+  ₹2.5L – ₹5L      : 5%
+  ₹5L – ₹10L       : 20%
+  Above ₹10L        : 30%
+  + 4% Health & Education Cess
+
+New Regime slabs (FY 2025-26):
+  ₹0 – ₹3L         : 0%
+  ₹3L – ₹7L        : 5%
+  ₹7L – ₹10L       : 10%
+  ₹10L – ₹12L      : 15%
+  ₹12L – ₹15L      : 20%
+  Above ₹15L        : 30%
+  + 4% Cess
+  Standard deduction ₹75,000 automatically applied
+
+Deductions input (Old Regime): 80C, 80D, 80CCD(1B), HRA
+
+
+================================================================================
+SECTION 6: PROJECT STRUCTURE
+================================================================================
+
+pbl-project/
+├── App.tsx                     ← Root app component (context providers, onboarding)
+├── Layout.tsx                  ← Main layout (header, nav, parallax bg, AI chat)
+├── router.tsx                  ← All route definitions (lazy-loaded)
+├── index.tsx                   ← Entry point
+├── index.css                   ← Global CSS (custom animations, glass-panel styles)
+├── types.ts                    ← TypeScript interfaces (Transaction, Budget, etc.)
+├── constants.ts                ← Seed data (transactions, budgets, goals)
+│
+├── components/
+│   ├── Dashboard.tsx           ← Main dashboard page
+│   ├── Wallet.tsx              ← Transaction management
+│   ├── Planning.tsx            ← Budgets and savings goals
+│   ├── Analytics.tsx           ← Charts and analytics
+│   ├── AIChat.tsx              ← AI chat panel component
+│   ├── Auth.tsx                ← Authentication component
+│   ├── BillReminders.tsx       ← Bill reminders
+│   ├── BudgetComparison.tsx    ← Budget vs actual comparison
+│   ├── CreditScore.tsx         ← Credit score monitor
+│   ├── CurrencyConverter.tsx   ← Currency converter tool
+│   ├── DailySpendingWidget.tsx ← Daily spending summary widget
+│   ├── DataExportImport.tsx    ← Export/import data
+│   ├── DebtTracker.tsx         ← Debt management
+│   ├── EMICalculator.tsx       ← EMI + amortisation calculator
+│   ├── InvestmentPortfolio.tsx ← Investment tracker
+│   ├── NetWorthTracker.tsx     ← Net worth calculator
+│   ├── NotificationCenter.tsx  ← In-app notifications
+│   ├── Onboarding.tsx          ← New user onboarding flow
+│   ├── QuickActions.tsx        ← Floating quick action menu
+│   ├── RadialScore.tsx         ← Radial SVG score gauge
+│   ├── RecurringTransactions.tsx ← Subscriptions manager
+│   ├── Settings.tsx            ← App settings
+│   ├── SpendingAlerts.tsx      ← Spending threshold alerts
+│   ├── SpendingInsights.tsx    ← Category insights widget
+│   ├── SpendingTrends.tsx      ← Trends chart component
+│   ├── TaxPlanner.tsx          ← Indian tax planner
+│   ├── AdvancedFilters.tsx     ← Advanced transaction filters
+│   ├── ErrorBoundary.tsx       ← Error boundary wrapper
+│   ├── NotFound.tsx            ← 404 page
+│   ├── RouteError.tsx          ← Route error page
+│   ├── RouteLoader.tsx         ← Route loading fallback
+│   ├── dashboard/              ← Dashboard sub-components
+│   └── layout/
+│       ├── Header.tsx          ← App header (nav, notifications, theme)
+│       └── MobileMenu.tsx      ← Mobile bottom navigation
+│
+├── context/
+│   ├── FinanceContext.tsx      ← Finance state (transactions, budgets, goals)
+│   ├── CurrencyContext.tsx     ← INR currency formatting
+│   └── ThemeContext.tsx        ← Dark/light/system theme
+│
+├── services/
+│   └── geminiService.ts        ← Ollama AI integration (chat, model fetch)
+│
+├── utils/
+│   ├── generateReport.ts       ← Financial report HTML generator
+│   ├── id.ts                   ← Client-side UUID generator
+│   └── storage.ts              ← localStorage read/write utilities
+│
+├── public/                     ← Static assets
+├── design-system/              ← Design tokens and guidelines
+│
+├── package.json
+├── vite.config.ts
+├── tailwind.config.js
+├── tsconfig.json
+├── netlify.toml                ← Netlify deployment config
+├── vercel.json                 ← Vercel deployment config
+├── DEPLOYMENT.md               ← Deployment instructions
+├── SETUP.md                    ← Setup guide
+├── CONTRIBUTING.md             ← Contribution guide
+└── README.md                   ← Project README
+
+
+================================================================================
+SECTION 7: DEPLOYMENT
+================================================================================
+
+SUPPORTED PLATFORMS:
+  - Vercel (vercel.json configured — SPA redirect rules included)
+  - Netlify (netlify.toml configured — SPA redirect + publish dir = dist/)
+  - Any static host (GitHub Pages, Firebase Hosting, Cloudflare Pages)
+
+BUILD COMMAND  : npm run build  (runs tsc + vite build)
+OUTPUT DIR     : ./dist/
+PREVIEW CMD    : npm run preview
+
+LOCAL DEV      : npm run dev  (Vite dev server, default port 5173)
+
+ENVIRONMENT VARIABLES:
+  - No mandatory env vars (Ollama runs locally)
+  - .env.example provided for optional configuration
+  - .env.production for production overrides
+
+
+================================================================================
+SECTION 8: SAMPLE DATA (Seed Data — All Indian Context)
+================================================================================
+
+SAMPLE TRANSACTIONS:
+  - Cafe Coffee Day     ₹450    Dining
+  - Ola Cab             ₹280    Transport
+  - Amazon India        ₹3,499  Shopping
+  - Spotify Premium     ₹119    Entertainment
+  - Big Bazaar          ₹2,850  Groceries
+  - Netflix India       ₹649    Entertainment
+  - Swiggy              ₹580    Dining
+  - Reliance Digital    ₹15,999 Shopping
+  - Metro Station       ₹60     Transport
+  - Zomato              ₹720    Dining
+
+SAMPLE BUDGETS:
+  - Dining:         ₹12,500 spent / ₹15,000 limit  (83% — Yellow)
+  - Transport:       ₹3,200 spent / ₹5,000 limit   (64% — Green)
+  - Groceries:       ₹8,900 spent / ₹10,000 limit  (89% — Red)
+  - Shopping:       ₹18,500 spent / ₹25,000 limit  (74% — Blue)
+  - Entertainment:   ₹2,500 spent / ₹4,000 limit   (63% — Purple)
+
+SAMPLE SAVINGS GOALS:
+  - Goa Trip:       ₹45,000 of ₹80,000    (56%)
+  - New iPhone:     ₹35,000 of ₹1,20,000  (29%)
+  - Wedding Fund:  ₹1,50,000 of ₹5,00,000 (30%)
+
+
+================================================================================
+SECTION 9: KEY METRICS / STATS FOR PITCH
+================================================================================
+
+  - 15 distinct routes / pages in the app
+  - 31 React component files
+  - 3 global context providers
+  - 1 AI service integration (Ollama)
+  - 1 report generation utility
+  - 100% client-side (no backend server required)
+  - 100% data privacy (nothing leaves the browser)
+  - Supports any Ollama-compatible LLM (dolphin, mistral, llama3, etc.)
+  - INR-first, India-focused financial tools
+  - Covers 8+ major financial domains in one app:
+      Budget Tracking | Transaction Management | Investment Portfolio
+      Tax Planning | Debt Tracking | EMI Calculation | Credit Score
+      Net Worth | Bill Reminders | Recurring Subscriptions | Currency Conversion
+  - Exportable financial reports (printable HTML)
+  - Fully responsive (mobile + desktop)
+  - Production-ready (Vercel + Netlify configs included)
+
+
+================================================================================
+SECTION 10: HOW TO RUN (QUICK START)
+================================================================================
+
+PREREQUISITES:
+  - Node.js >= 18.0.0
+  - npm >= 9.0.0
+  - (Optional for AI chat) Ollama installed: https://ollama.ai
+    Then: ollama pull llama3.2 && ollama serve
+
+SETUP:
+  git clone https://github.com/Vortex4047/pbl-project.git
+  cd pbl-project
+  npm install
+  npm run dev
+  → Open http://localhost:5173
+
+COMMANDS:
+  npm run dev        ← Start dev server
+  npm run build      ← Build for production
+  npm run preview    ← Preview production build
+  npm run typecheck  ← Run TypeScript type checking
+  npm run lint       ← Lint (alias for typecheck)
+
+
+================================================================================
+SECTION 11: UPDATE HISTORY (Based ON Conversation Logs)
+================================================================================
+
+PHASE 1 (Initial Build):
+  - Core scaffold: React + TypeScript + Vite + Tailwind
+  - Dashboard, Wallet, Planning, Analytics pages
+  - FinanceContext with localStorage persistence
+  - Seed data with Indian merchants and INR amounts
+  - Glassmorphism UI, floating 3D background shapes
+
+PHASE 2 (AI + Financial Tools):
+  - AI Chat integration with local Ollama LLMs
+  - Ollama model auto-detection
+  - System prompt built from user's real financial data
+  - EMI Calculator with amortisation schedule
+  - Tax Planner (Indian Old/New regime, FY 2025-26)
+  - Credit Score monitor with factor breakdown
+  - Investment Portfolio tracker (multi-asset class)
+  - Net Worth Tracker
+  - Debt Tracker
+
+PHASE 3 (Feature Enrichment):
+  - Currency Converter page
+  - Bill Reminders with due-date tracking
+  - Recurring Transactions manager
+  - Daily Spending Widget on dashboard
+  - Smart Spending Alerts
+  - Exportable financial report (HTML/print)
+  - Persistent AI chat history
+  - Savings goal contribution flow
+  - Notification Center
+  - Quick Actions floating menu
+
+PHASE 4 (Design & UX Polish):
+  - Glassmorphism cards and neumorphic card variants
+  - Framer Motion page transitions (opacity + Y, 300ms)
+  - Scroll-driven parallax (3-layer: slow/mid/fast)
+  - Burn progress line at top (scroll indicator)
+  - Floating blob background with animation
+  - Micro-interactions: hover scale, border glow, colour transitions
+  - Radial score gauge (SVG)
+  - Mobile responsive layout with MobileMenu component
+  - Route-level code splitting with lazy + Suspense
+
+PHASE 5 (Production Readiness):
+  - Onboarding wizard (4-step, with skip)
+  - Authentication component (Auth.tsx)
+  - Error boundary
+  - RouteError and NotFound pages
+  - Vercel + Netlify deployment configs
+  - TypeScript strict mode throughout
+  - Currency consistency fix (INR formatting across all components)
+  - Deployed + committed to GitHub (Vortex4047/pbl-project)
+
+LATEST FIX (April 11, 2026):
+  - Fixed currency formatting consistency in SpendingInsights.tsx
+    (added decimal-precision argument to formatCurrency call on line 29)
+
+
+================================================================================
+SECTION 12: COMPETITIVE DIFFERENTIATORS
+================================================================================
+
+vs. Other Personal Finance Apps:
+  ✓ India-specific (INR, Indian tax laws, Indian sample merchants)
+  ✓ 100% offline / privacy-first (no cloud, no accounts, no data leaks)
+  ✓ AI-powered advisor using LOCAL LLMs (no API costs, no data sent to cloud)
+  ✓ All-in-one (15 tools vs typically 1–3 in similar apps)
+  ✓ Open source + self-hostable
+  ✓ Premium glassmorphism design (rivals paid fintech apps)
+  ✓ Free to use — no subscriptions, no paywalls
+  ✓ Works offline after first load (fully client-side)
+
+
+================================================================================
+END OF DOCUMENT
+Generated: April 12, 2026
+================================================================================

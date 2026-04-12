@@ -1,9 +1,11 @@
 import React from 'react';
 import { TrendingUp, TrendingDown, AlertCircle, CheckCircle, Lightbulb } from 'lucide-react';
 import { useFinance } from '../context/FinanceContext';
+import { useCurrency } from '../context/CurrencyContext';
 
 export const SpendingInsights: React.FC = () => {
   const { transactions, budgets } = useFinance();
+  const { formatCurrency } = useCurrency();
 
   // Calculate insights
   const totalSpent = transactions.reduce((sum, t) => sum + Math.abs(t.amount), 0);
@@ -15,7 +17,7 @@ export const SpendingInsights: React.FC = () => {
     {
       icon: <TrendingUp size={20} className="text-cyan-400" />,
       title: 'Total Spending',
-      value: `$${totalSpent.toFixed(2)}`,
+      value: formatCurrency(totalSpent, 2),
       change: '+12% from last month',
       trend: 'up',
       color: 'cyan'
@@ -24,14 +26,14 @@ export const SpendingInsights: React.FC = () => {
       icon: <AlertCircle size={20} className="text-yellow-400" />,
       title: 'Highest Category',
       value: highestCategory?.category || 'N/A',
-      change: `$${highestCategory?.spent || 0} spent`,
+      change: `${formatCurrency(highestCategory?.spent || 0, 2)} spent`,
       trend: 'warning',
       color: 'yellow'
     },
     {
       icon: <CheckCircle size={20} className="text-green-400" />,
       title: 'Avg Transaction',
-      value: `$${avgTransaction.toFixed(2)}`,
+      value: formatCurrency(avgTransaction, 2),
       change: 'Within normal range',
       trend: 'good',
       color: 'green'
