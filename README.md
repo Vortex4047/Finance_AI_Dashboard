@@ -59,29 +59,63 @@ The following graph outlines the client-side data flow and integration inside **
 
 ```mermaid
 graph TD
-    classDef ui fill:#1e5a8e,stroke:#fff,stroke-width:2px,color:#fff
-    classDef context fill:#06b6d4,stroke:#fff,stroke-width:2px,color:#fff
-    classDef ai fill:#a855f7,stroke:#fff,stroke-width:2px,color:#fff
-    classDef storage fill:#22c55e,stroke:#fff,stroke-width:2px,color:#fff
 
-    User((User)) -->|Interacts with| App[React Frontend App]:::ui
-    App -->|Requests Insights| AIChat[AI Chat Component]:::ai
-    App -->|Reads/Writes| Context[React Context Providers]:::context
-    Context -->|Persists Data| LocalStorage[(Browser LocalStorage)]:::storage
-    
-    subgraph Data Flow
-        Context -->|FinanceContext| FinanceState(Budgets & Txns)
-        Context -->|CurrencyContext| CurrencyState(INR formatting)
-        Context -->|ThemeContext| ThemeState(Dark/Light)
-    end
-    
-    subgraph AI Integration
-        AIChat -->|Gen. prompt w/ Context| OllamaService[Ollama Service]:::ai
-        OllamaService -.->|POST /v1/chat| Ollama[Local Ollama LLM]:::ai
-    end
+%% ==== STYLES ====
+classDef ui fill:#1e5a8e,stroke:#ffffff,stroke-width:2px,color:#ffffff
+classDef context fill:#06b6d4,stroke:#ffffff,stroke-width:2px,color:#ffffff
+classDef ai fill:#a855f7,stroke:#ffffff,stroke-width:2px,color:#ffffff
+classDef storage fill:#22c55e,stroke:#ffffff,stroke-width:2px,color:#ffffff
 
-    FinanceState --> LocalStorage
-    ThemeState --> LocalStorage
+%% ==== USER LAYER ====
+User((User))
+
+%% ==== FRONTEND LAYER ====
+subgraph Frontend Layer
+    App[React Frontend Application]:::ui
+    UIComp[UI Components (Dashboard, Charts, Forms)]:::ui
+    AIChat[AI Chat Interface]:::ai
+end
+
+%% ==== STATE MANAGEMENT ====
+subgraph State Management Layer
+    Context[React Context Providers]:::context
+    
+    subgraph Context Modules
+        FinanceState[Finance Context<br/>(Budgets, Transactions)]
+        CurrencyState[Currency Context<br/>(INR Formatting)]
+        ThemeState[Theme Context<br/>(Dark / Light Mode)]
+    end
+end
+
+%% ==== AI LAYER ====
+subgraph AI Processing Layer
+    PromptEngine[Prompt Builder<br/>(Injects User + Context Data)]:::ai
+    OllamaService[Ollama API Service]:::ai
+    Ollama[Local LLM via Ollama]:::ai
+end
+
+%% ==== STORAGE ====
+subgraph Persistence Layer
+    LocalStorage[(Browser LocalStorage)]:::storage
+end
+
+%% ==== CONNECTIONS ====
+User -->|Interacts| App
+App --> UIComp
+App --> AIChat
+
+App -->|Reads/Writes State| Context
+Context --> FinanceState
+Context --> CurrencyState
+Context --> ThemeState
+
+FinanceState -->|Persist Data| LocalStorage
+ThemeState -->|Persist Preferences| LocalStorage
+
+AIChat -->|User Query + Context| PromptEngine
+PromptEngine --> OllamaService
+OllamaService -->|POST /v1/chat| Ollama
+Ollama -->|Response| AIChat
 ```
 
 ### Architecture Highlights
