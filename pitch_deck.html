@@ -121,6 +121,13 @@
             display: flex; 
             align-items: flex-start; 
             gap: 1rem; 
+            transition: transform 0.3s ease, color 0.3s ease;
+            transform-origin: left;
+        }
+
+        .feature-list li:hover {
+            transform: translateX(10px) scale(1.02);
+            color: var(--text-primary);
         }
         
         .feature-list li::before, .bullet-list li::before { 
@@ -133,6 +140,13 @@
             display: grid; 
             grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); 
             gap: clamp(1rem, 2vw, 2rem); 
+        }
+
+        .grid-2 {
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: clamp(1rem, 2vw, 2rem); 
+            align-items: center;
         }
         
         img, .image-container { 
@@ -168,6 +182,31 @@
             padding: clamp(1rem, 3vh, 2rem);
             box-shadow: 0 0 20px rgba(0, 255, 204, 0.05);
             backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .neon-card::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.05), transparent);
+            transform: rotate(45deg) translateY(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .neon-card:hover::after {
+            transform: rotate(45deg) translateY(100%);
+        }
+
+        .neon-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 255, 204, 0.2);
+            border-color: rgba(0, 255, 204, 0.5);
+            z-index: 10;
         }
 
         .neon-accent { 
@@ -181,11 +220,59 @@
         }
 
         /* ===========================================
-           ANIMATIONS (Scroll triggered)
+           COMPLEX ANIMATIONS (Floating, Pulsing, Typing)
+           =========================================== */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 204, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 255, 204, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 204, 0); }
+        }
+
+        .pulse-badge {
+            animation: pulse-glow 2s infinite;
+        }
+
+        .typing-container {
+            font-family: monospace;
+            border-right: 2px solid var(--accent);
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+            opacity: 0;
+        }
+
+        .slide.visible .typing-container {
+            opacity: 1;
+            animation: typing 3s steps(40, end) forwards, blink-caret .75s step-end infinite;
+            animation-delay: 1s; /* wait for slide to reveal */
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--accent); }
+        }
+
+        /* ===========================================
+           ANIMATIONS (Scroll triggered entrances)
            =========================================== */
         .reveal { 
             opacity: 0; 
-            transform: translateY(30px); 
+            transform: translateY(40px); 
             transition: opacity var(--duration-normal) var(--ease-out-expo), 
                         transform var(--duration-normal) var(--ease-out-expo); 
         }
@@ -200,6 +287,7 @@
         .reveal:nth-child(3) { transition-delay: 0.3s; }
         .reveal:nth-child(4) { transition-delay: 0.4s; }
         .reveal:nth-child(5) { transition-delay: 0.5s; }
+        .reveal:nth-child(6) { transition-delay: 0.6s; }
 
         /* ===========================================
            UI CONTROLS (Dots & Progress bar)
@@ -243,8 +331,9 @@
         }
         
         /* Responsive Overrides */
-        @media (max-width: 600px) {
+        @media (max-width: 800px) {
             .grid { grid-template-columns: 1fr; }
+            .grid-2 { grid-template-columns: 1fr; }
             .nav-dots { display: none; }
         }
     </style>
@@ -260,14 +349,14 @@
     <section class="slide title-slide" id="slide-1">
         <div class="grid-bg"></div>
         <div class="slide-content" style="align-items: center; text-align: center;">
-            <div class="container reveal">
+            <div class="container reveal floating">
                 <h1>Finance Mentor AI</h1>
                 <p class="subtitle" style="font-size: var(--h3-size); color: var(--text-secondary); margin-bottom: 2rem;">
-                    The Private, AI-Powered Personal Finance Suite
+                    Your Private, AI-Powered Wealth Architect
                 </p>
                 <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;" class="reveal">
-                    <span style="padding: 0.5rem 1rem; border: 1px solid var(--accent); color: var(--accent); border-radius: 30px; font-size: 0.9rem;">100% Offline</span>
-                    <span style="padding: 0.5rem 1rem; border: 1px solid var(--accent-two); color: var(--accent-two); border-radius: 30px; font-size: 0.9rem;">India-First</span>
+                    <span class="pulse-badge" style="padding: 0.5rem 1.5rem; border: 1px solid var(--accent); color: var(--accent); border-radius: 30px; font-weight: bold; font-size: 1rem; background: rgba(0,255,204,0.1);">100% Offline AI</span>
+                    <span style="padding: 0.5rem 1.5rem; border: 1px solid var(--accent-two); color: var(--accent-two); border-radius: 30px; font-weight: bold; font-size: 1rem; background: rgba(168, 85, 247, 0.1);">India-First System</span>
                 </div>
             </div>
         </div>
@@ -284,15 +373,15 @@
                 <div class="grid">
                     <div class="neon-card reveal">
                         <h3>Fragmented Data</h3>
-                        <p style="color: var(--text-secondary);">Managing expenses, tracking bills, analyzing credit scores, and tax planning across 5+ disconnected apps creates immense friction.</p>
+                        <p style="color: var(--text-secondary);">Managing expenses, tracking bills, analyzing credit scores, and tax planning across 5+ disconnected apps creates immense friction and delayed insights.</p>
                     </div>
                     <div class="neon-card reveal">
                         <h3>Privacy Risks</h3>
-                        <p style="color: var(--text-secondary);">Connecting bank accounts to cloud services exposes deeply personal financial data to third-party data mining and breaches.</p>
+                        <p style="color: var(--text-secondary);">Connecting bank accounts to cloud services exposes deeply personal financial data to third-party data mining, profiling, and debilitating breaches.</p>
                     </div>
                     <div class="neon-card reveal">
                         <h3>Passive Tools</h3>
-                        <p style="color: var(--text-secondary);">Charts and ledgers just tell you what happened historically, failing to provide actionable, intelligent advice for the future.</p>
+                        <p style="color: var(--text-secondary);">Charts and ledgers merely tell you what happened historically, completely failing to provide actionable, intelligent advice for the future.</p>
                     </div>
                 </div>
             </div>
@@ -300,67 +389,130 @@
     </section>
 
     <!-- ================================================== -->
-    <!-- Slide 3: The Solution -->
+    <!-- Slide 3: Targeted Market -->
     <!-- ================================================== -->
     <section class="slide" id="slide-3">
         <div class="slide-content">
             <div class="container content-box">
+                <h2 class="reveal">Market <span class="neon-accent">Opportunity</span></h2>
+                <div class="grid-2">
+                    <div class="reveal">
+                        <ul class="feature-list">
+                            <li><strong>Unprecedented Digitization:</strong> India's fin-tech adoption rate is an exceptional 87%, leaps above the global average.</li>
+                            <li><strong>Rising Middle Class:</strong> The demand for smart wealth management tools specifically tailored to the nuances of the Indian taxation system (Old vs New Regime) is unfulfilled.</li>
+                            <li><strong>The Privacy Renaissance:</strong> With increasing awareness of data sovereignty, a "Zero Knowledge Proof" local architecture acts as the ultimate differentiator in the market.</li>
+                        </ul>
+                    </div>
+                    <div class="neon-card reveal floating" style="text-align: center; border-color: var(--accent-two);">
+                        <h1 style="margin: 0; font-size: clamp(3rem, 5vw, 4rem);" class="purple-accent">1.2B</h1>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem; font-weight: bold;">Growing FinTech Consumer Base</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- Slide 4: The Solution -->
+    <!-- ================================================== -->
+    <section class="slide" id="slide-4">
+        <div class="slide-content">
+            <div class="container content-box">
                 <h2 class="reveal">Our <span class="neon-accent">Solution</span></h2>
                 <p class="reveal" style="font-size: var(--body-size); margin-bottom: 2rem; color: var(--text-secondary);">
-                    A completely client-side application empowering users with full control over their financial picture.
+                    A completely client-side application empowering users with full control over their financial picture using integrated Local LLMs.
                 </p>
                 <ul class="feature-list reveal">
-                    <li><strong>All-in-One Dashboard:</strong> Track wallets, recurring bills, debts, assets, and liabilities comprehensively.</li>
-                    <li><strong>AI Mentorship:</strong> Contextual financial advice powered by local Large Language Models (Ollama integrations).</li>
-                    <li><strong>Zero Cloud Dependency:</strong> All state saved securely to browser LocalStorage. Data never leaves your device.</li>
-                    <li><strong>Built for India:</strong> Preloaded with the Indian Tax regimes (FY 25-26), EMIs, and INR formatting constraints natively.</li>
+                    <li><strong>All-in-One Dashboard:</strong> Track wallets, recurring bills, debts, assets, and liabilities comprehensively. Seamless convergence of all asset classes.</li>
+                    <li><strong>AI Mentorship:</strong> Contextual financial advice powered by local Large Language Models. No subscriptions, no cloud costs.</li>
+                    <li><strong>Zero Cloud Dependency:</strong> All state saved securely to browser LocalStorage automatically. Data never leaves your physical device.</li>
+                    <li><strong>Native Localization:</strong> Preloaded with Indian Tax regimes (FY 25-26), localized EMI protocols, and INR formatting constraints natively built-in.</li>
                 </ul>
             </div>
         </div>
     </section>
 
     <!-- ================================================== -->
-    <!-- Slide 4: AI Mentorship -->
+    <!-- Slide 5: AI Mentorship (Interactive Demo UI) -->
     <!-- ================================================== -->
-    <section class="slide" id="slide-4">
+    <section class="slide" id="slide-5">
         <div class="grid-bg"></div>
         <div class="slide-content" style="align-items: center; text-align: center;">
             <div class="container">
-                <h2 class="reveal">Ollama + Local LLMs</h2>
-                <div class="neon-card reveal" style="text-align: left; margin-bottom: 2rem; display: inline-block;">
-                    <p style="font-family: monospace; color: var(--text-secondary);">&gt; Injecting Personal Context...</p>
-                    <p style="color: var(--accent); margin-top: 1rem;">
-                        - Last 10 Recent Transactions<br>
-                        - Active Spending Budgets<br>
-                        - Progress on Savings Goals
-                    </p>
+                <h2 class="reveal">Intelligence via <span class="purple-accent">Ollama LLMs</span></h2>
+                
+                <div class="neon-card reveal floating" style="text-align: left; margin: 2rem auto; max-width: 600px; padding: 2rem;">
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                        <div style="width: 12px; height: 12px; border-radius: 50%; background: #ef4444;"></div>
+                        <div style="width: 12px; height: 12px; border-radius: 50%; background: #eab308;"></div>
+                        <div style="width: 12px; height: 12px; border-radius: 50%; background: #22c55e;"></div>
+                    </div>
+                    <div class="typing-container">
+                        <span style="color: var(--accent);">AI Mentor:</span> Looking at your wallet...
+                    </div>
+                    <div class="reveal" style="margin-top: 1rem; color: var(--text-secondary); line-height: 1.6; font-size: 0.95rem; border-left: 2px solid rgba(255,255,255,0.1); padding-left: 1rem;">
+                        "I analyzed your last 10 transactions. You're approaching your <strong>₹15,000</strong> Dining limit.<br><br>
+                        However, by deploying your avalanche debt strategy towards your car loan, and keeping savings consistent, you're tracking to hit your <strong>'Goa Trip' goal 2 months early!</strong>"
+                    </div>
                 </div>
+
                 <p class="reveal" style="font-size: var(--body-size); color: var(--text-secondary)">
-                    By leveraging <span class="neon-accent">llama3.2</span> locally, we eliminate external API costs while keeping the AI natively context-aware.
+                    By feeding your real-time local state to <span class="neon-accent">llama3.2</span> locally, we skip external API costs while keeping the AI natively context-aware.
                 </p>
             </div>
         </div>
     </section>
 
     <!-- ================================================== -->
-    <!-- Slide 5: Features Matrix -->
+    <!-- Slide 6: Competitive Landscape -->
     <!-- ================================================== -->
-    <section class="slide" id="slide-5">
+    <section class="slide" id="slide-6">
         <div class="slide-content">
             <div class="container content-box">
-                <h2 class="reveal">15+ Distinct <span class="neon-accent">Features</span></h2>
+                <h2 class="reveal">Competitive <span class="neon-accent">Advantage</span></h2>
+                <div class="grid">
+                    <div class="neon-card reveal">
+                        <h3>Traditional Apps</h3>
+                        <ul class="feature-list" style="margin-top: 1rem;">
+                            <li style="color: #ef4444;">Cloud Vulnerable</li>
+                            <li style="color: #ef4444;">Monthly Subscriptions</li>
+                            <li style="color: #ef4444;">Passive Dashboards</li>
+                            <li style="color: #ef4444;">Western Tax/Market Bias</li>
+                        </ul>
+                    </div>
+                    <div class="neon-card reveal" style="border-color: var(--accent); transform: scale(1.05); z-index: 5;">
+                        <h3 class="neon-accent">Finance Mentor AI</h3>
+                        <ul class="feature-list" style="margin-top: 1rem;">
+                            <li style="color: #22c55e;">100% Client-Side Privacy</li>
+                            <li style="color: #22c55e;">Free Open Core Design</li>
+                            <li style="color: #22c55e;">Proactive AI Intervention</li>
+                            <li style="color: #22c55e;">Built for the Indian Economy</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- Slide 7: Features Matrix -->
+    <!-- ================================================== -->
+    <section class="slide" id="slide-7">
+        <div class="slide-content">
+            <div class="container content-box">
+                <h2 class="reveal">15+ Distinct <span class="purple-accent">Features</span></h2>
                 <div class="grid">
                     <ul class="feature-list reveal">
-                        <li><strong>Wallet & Budgets:</strong> Core transaction tracking and category limits.</li>
-                        <li><strong>Analytics:</strong> Spending trends and Recharts visualisations.</li>
-                        <li><strong>Investment Portfolio:</strong> Stocks, Crypto, ETFs, Bonds.</li>
-                        <li><strong>Tax Planner:</strong> Old vs New Regime direct comparison.</li>
+                        <li><strong>Wallet & Budgets:</strong> Core transaction tracking and category progression limits.</li>
+                        <li><strong>Advanced Analytics:</strong> Granular spending trends and Recharts visualisations.</li>
+                        <li><strong>Investment Portfolio:</strong> Track Stocks, Crypto, ETFs, and Bonds holistically.</li>
+                        <li><strong>Indian Tax Planner:</strong> Old vs New Regime (FY 25-26) direct tax liability comparison.</li>
                     </ul>
                     <ul class="feature-list reveal">
-                        <li><strong>EMI Calculator:</strong> Generated Amortisation schedules.</li>
-                        <li><strong>Credit Score:</strong> Factor-wise breakdown & monitoring.</li>
-                        <li><strong>Net Worth Tracker:</strong> Assets minus liabilities view.</li>
-                        <li><strong>Printable Reports:</strong> Single-click holistic HTML report generation.</li>
+                        <li><strong>EMI Calculator:</strong> Instant mathematically accurate amortisation schedules.</li>
+                        <li><strong>Credit Score:</strong> Factor-wise breakdown simulator & credit utilization monitoring.</li>
+                        <li><strong>Net Worth Tracker:</strong> Global Assets minus liabilities birds-eye view.</li>
+                        <li><strong>Universal Reporting:</strong> Single-click holistic HTML report or raw CSV generation.</li>
                     </ul>
                 </div>
             </div>
@@ -368,36 +520,36 @@
     </section>
 
     <!-- ================================================== -->
-    <!-- Slide 6: Architecture / Tech Stack -->
+    <!-- Slide 8: Technical Architecture -->
     <!-- ================================================== -->
-    <section class="slide" id="slide-6">
+    <section class="slide" id="slide-8">
         <div class="slide-content">
             <div class="container">
-                <h2 class="reveal">Technical <span class="purple-accent">Architecture</span></h2>
+                <h2 class="reveal">Technical <span class="neon-accent">Architecture</span></h2>
                 <div class="grid">
-                    <div class="neon-card reveal">
+                    <div class="neon-card reveal focus-card">
                         <h3 style="margin-bottom: 1rem; font-size: var(--body-size)">Frontend</h3>
                         <p style="color: var(--text-secondary); font-size: clamp(0.8rem, 1vw, 1rem)">
-                            - React 19.2<br>
-                            - TypeScript<br>
+                            - React 19.2 (Context Routing)<br>
+                            - TypeScript Strict<br>
                             - Vite 6.2<br>
                             - TailwindCSS & Framer Motion
                         </p>
                     </div>
-                    <div class="neon-card reveal">
+                    <div class="neon-card reveal focus-card">
                         <h3 style="margin-bottom: 1rem; font-size: var(--body-size)">AI Engine</h3>
                         <p style="color: var(--text-secondary); font-size: clamp(0.8rem, 1vw, 1rem)">
-                            - Ollama local server<br>
-                            - OpenAI-compatible REST API<br>
-                            - Custom prompt engineering layers
+                            - Ollama Local Daemon integration<br>
+                            - OpenAI-compatible REST endpoint<br>
+                            - Abstracted dynamic Prompt Builder
                         </p>
                     </div>
-                    <div class="neon-card reveal">
+                    <div class="neon-card reveal focus-card">
                         <h3 style="margin-bottom: 1rem; font-size: var(--body-size)">Data Persistence</h3>
                         <p style="color: var(--text-secondary); font-size: clamp(0.8rem, 1vw, 1rem)">
-                            - React Context API state<br>
-                            - LocalStorage hooks<br>
-                            - Zero backend architecture
+                            - Deep nested React Context APIs<br>
+                            - Synchronous LocalStorage bindings<br>
+                            - True zero backend operational scaling
                         </p>
                     </div>
                 </div>
@@ -406,9 +558,9 @@
     </section>
 
     <!-- ================================================== -->
-    <!-- Slide 7: System Workflow -->
+    <!-- Slide 9: System Workflow Diagram -->
     <!-- ================================================== -->
-    <section class="slide" id="slide-7">
+    <section class="slide" id="slide-9">
         <div class="slide-content">
             <div class="container content-box" style="text-align: center;">
                 <h2 class="reveal">System <span class="purple-accent">Workflow</span></h2>
@@ -479,16 +631,34 @@ Ollama -->|Response| AIChat
     </section>
 
     <!-- ================================================== -->
-    <!-- Slide 8: Closing -->
+    <!-- Slide 10: Future Roadmap -->
     <!-- ================================================== -->
-    <section class="slide" id="slide-8">
+    <section class="slide" id="slide-10">
+        <div class="grid-bg"></div>
+        <div class="slide-content">
+            <div class="container content-box">
+                <h2 class="reveal">Platform <span class="neon-accent">Roadmap</span></h2>
+                <ul class="feature-list reveal">
+                    <li><strong>Q3 2026 - Progressive Web App (PWA) Scaling:</strong> Offline-first complete mobile experience leveraging service workers.</li>
+                    <li><strong>Q4 2026 - Opt-In E2E Encrypted Cloud Sync:</strong> For multi-device users preferring cloud synchronization, ensuring zero-knowledge encryption patterns.</li>
+                    <li><strong>Q1 2027 - Embedded Model Parsing:</strong> Utilizing WebGPU and WASM to run smaller quantised models entirely via the client browser natively without Ollama dependence.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- Slide 11: Closing -->
+    <!-- ================================================== -->
+    <section class="slide" id="slide-11">
         <div class="grid-bg"></div>
         <div class="slide-content" style="align-items: center; text-align: center;">
-            <div class="container reveal">
+            <div class="container reveal floating">
                 <h1 style="font-size: clamp(3rem, 8vw, 6rem)">Thank You</h1>
                 <p style="color: var(--text-secondary); font-size: var(--h3-size); margin-top: 2rem;">
-                    Finance Mentor AI is Deployment-Ready.
+                    Finance Mentor AI is Development & Deployment-Ready.
                 </p>
+                <a href="https://github.com/Vortex4047/pbl-project" target="_blank" style="display:inline-block; margin-top: 2rem; padding: 1rem 2rem; background: var(--accent); color: var(--bg-primary); text-decoration: none; border-radius: 8px; font-weight: bold; font-family: var(--font-display); box-shadow: 0 0 20px var(--accent-glow); transition: all 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">View on GitHub</a>
             </div>
         </div>
     </section>
