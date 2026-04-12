@@ -76,8 +76,8 @@ graph TD
     end
     
     subgraph AI Integration
-        AIChat -->|Gen. prompt w/ Context| GeminiService[Gemini/Ollama Service]:::ai
-        GeminiService -.->|POST /v1/chat| Ollama[Local Ollama LLM]:::ai
+        AIChat -->|Gen. prompt w/ Context| OllamaService[Ollama Service]:::ai
+        OllamaService -.->|POST /v1/chat| Ollama[Local Ollama LLM]:::ai
     end
 
     FinanceState --> LocalStorage
