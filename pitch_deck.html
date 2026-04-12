@@ -406,9 +406,82 @@
     </section>
 
     <!-- ================================================== -->
-    <!-- Slide 7: Closing -->
+    <!-- Slide 7: System Workflow -->
     <!-- ================================================== -->
     <section class="slide" id="slide-7">
+        <div class="slide-content">
+            <div class="container content-box" style="text-align: center;">
+                <h2 class="reveal">System <span class="purple-accent">Workflow</span></h2>
+                <div class="reveal neon-card" style="margin-top: 1rem; padding: 1rem; background: rgba(13, 22, 42, 0.9); overflow: auto;">
+                    <div class="mermaid">
+graph TD
+
+%% ==== STYLES ====
+classDef ui fill:#1e5a8e,stroke:#ffffff,stroke-width:2px,color:#ffffff
+classDef context fill:#06b6d4,stroke:#ffffff,stroke-width:2px,color:#ffffff
+classDef ai fill:#a855f7,stroke:#ffffff,stroke-width:2px,color:#ffffff
+classDef storage fill:#22c55e,stroke:#ffffff,stroke-width:2px,color:#ffffff
+
+%% ==== USER ====
+User((User))
+
+%% ==== FRONTEND ====
+subgraph Frontend_Layer
+    App[React Frontend Application]:::ui
+    UIComp[UI Components - Dashboard Charts Forms]:::ui
+    AIChat[AI Chat Interface]:::ai
+end
+
+%% ==== STATE ====
+subgraph State_Management
+    Context[React Context Providers]:::context
+    
+    subgraph Context_Modules
+        FinanceState[Finance Context - Budgets and Transactions]
+        CurrencyState[Currency Context - INR Formatting]
+        ThemeState[Theme Context - Dark Light Mode]
+    end
+end
+
+%% ==== AI ====
+subgraph AI_Layer
+    PromptEngine[Prompt Builder - Inject Context Data]:::ai
+    OllamaService[Ollama API Service]:::ai
+    Ollama[Local LLM via Ollama]:::ai
+end
+
+%% ==== STORAGE ====
+subgraph Persistence_Layer
+    LocalStorage[(Browser LocalStorage)]:::storage
+end
+
+%% ==== FLOW ====
+User -->|Interacts| App
+App --> UIComp
+App --> AIChat
+
+App -->|Reads Writes State| Context
+Context --> FinanceState
+Context --> CurrencyState
+Context --> ThemeState
+
+FinanceState -->|Persist Data| LocalStorage
+ThemeState -->|Persist Preferences| LocalStorage
+
+AIChat -->|User Query with Context| PromptEngine
+PromptEngine --> OllamaService
+OllamaService -->|POST /v1/chat| Ollama
+Ollama -->|Response| AIChat
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- Slide 8: Closing -->
+    <!-- ================================================== -->
+    <section class="slide" id="slide-8">
         <div class="grid-bg"></div>
         <div class="slide-content" style="align-items: center; text-align: center;">
             <div class="container reveal">
@@ -527,6 +600,12 @@
         // Initialize presentation on load
         window.addEventListener('DOMContentLoaded', () => {
             new SlidePresentation();
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            mermaid.initialize({ startOnLoad: true, theme: 'dark' });
         });
     </script>
 </body>
