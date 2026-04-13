@@ -222,14 +222,20 @@
         /* ===========================================
            COMPLEX ANIMATIONS (Floating, Pulsing, Typing)
            =========================================== */
-        @keyframes float {
-            0% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-10px) rotate(1deg); }
-            100% { transform: translateY(0px) rotate(0deg); }
-        }
+        /* Floating animation removed due to transform conflicts with reveal/hover */
 
-        .floating {
-            animation: float 4s ease-in-out infinite;
+        /* Mermaid diagram scaling fix for System Workflow */
+        .mermaid {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            overflow: visible;
+        }
+        
+        .mermaid svg {
+            max-width: 100%;
+            height: auto !important;
+            max-height: 60vh;
         }
         
         @keyframes pulse-glow {
@@ -349,7 +355,7 @@
     <section class="slide title-slide" id="slide-1">
         <div class="grid-bg"></div>
         <div class="slide-content" style="align-items: center; text-align: center;">
-            <div class="container reveal floating">
+            <div class="container reveal">
                 <h1>Finance Mentor AI</h1>
                 <p class="subtitle" style="font-size: var(--h3-size); color: var(--text-secondary); margin-bottom: 2rem;">
                     Your Private, AI-Powered Wealth Architect
@@ -403,7 +409,7 @@
                             <li><strong>The Privacy Renaissance:</strong> With increasing awareness of data sovereignty, a "Zero Knowledge Proof" local architecture acts as the ultimate differentiator in the market.</li>
                         </ul>
                     </div>
-                    <div class="neon-card reveal floating" style="text-align: center; border-color: var(--accent-two);">
+                    <div class="neon-card reveal" style="text-align: center; border-color: var(--accent-two);">
                         <h1 style="margin: 0; font-size: clamp(3rem, 5vw, 4rem);" class="purple-accent">1.2B</h1>
                         <p style="color: var(--text-secondary); margin-top: 0.5rem; font-weight: bold;">Growing FinTech Consumer Base</p>
                     </div>
@@ -441,7 +447,7 @@
             <div class="container">
                 <h2 class="reveal">Intelligence via <span class="purple-accent">Ollama LLMs</span></h2>
                 
-                <div class="neon-card reveal floating" style="text-align: left; margin: 2rem auto; max-width: 600px; padding: 2rem;">
+                <div class="neon-card reveal" style="text-align: left; margin: 2rem auto; max-width: 600px; padding: 2rem;">
                     <div style="display: flex; gap: 10px; margin-bottom: 20px;">
                         <div style="width: 12px; height: 12px; border-radius: 50%; background: #ef4444;"></div>
                         <div style="width: 12px; height: 12px; border-radius: 50%; background: #eab308;"></div>
@@ -564,7 +570,7 @@
         <div class="slide-content">
             <div class="container content-box" style="text-align: center;">
                 <h2 class="reveal">System <span class="purple-accent">Workflow</span></h2>
-                <div class="reveal neon-card" style="margin-top: 1rem; padding: 1rem; background: rgba(13, 22, 42, 0.9); overflow: auto;">
+                <div class="reveal neon-card" style="margin-top: 1rem; padding: 1rem; background: rgba(13, 22, 42, 0.9); overflow: hidden; display: flex; align-items: center; justify-content: center;">
                     <div class="mermaid">
 graph TD
 
@@ -653,7 +659,7 @@ Ollama -->|Response| AIChat
     <section class="slide" id="slide-11">
         <div class="grid-bg"></div>
         <div class="slide-content" style="align-items: center; text-align: center;">
-            <div class="container reveal floating">
+            <div class="container reveal">
                 <h1 style="font-size: clamp(3rem, 8vw, 6rem)">Thank You</h1>
                 <p style="color: var(--text-secondary); font-size: var(--h3-size); margin-top: 2rem;">
                     Finance Mentor AI is Development & Deployment-Ready.
