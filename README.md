@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>🚀 Finance Mentor AI</h1>
+  <h1>🚀 Finance AI Dashboard</h1>
   <p>A comprehensive, fully local, client-side personal finance management web application meticulously built for Indian users. Featuring real-time tracking, a stunning glassmorphic UI, and an integrated AI-powered local chat assistant for personalized financial guidance.</p>
 
   [![React](https://img.shields.io/badge/React-19.2.3-blue.svg?style=for-the-badge&logo=react)](https://reactjs.org/)
@@ -13,7 +13,7 @@
 
 ## ✨ Overview & Core Philosophy
 
-**Finance Mentor AI** is a fully functional, production-ready personal finance app with a relentless focus on data privacy and holistic financial management. Unlike standard financial apps, it combines traditional money management tools with cutting-edge Local LLM integration.
+**Finance AI Dashboard** is a fully functional, production-ready personal finance app with a relentless focus on data privacy and holistic financial management. Unlike standard financial apps, it combines traditional money management tools with cutting-edge Local LLM integration.
 
 - 🔒 **Absolute Zero Privacy Risk**: The application operates with a 100% offline, privacy-first mentality. All user data stays entirely and exclusively in your browser using `localStorage`. No cloud syncing, no databases, no data harvesting.
 - 🧠 **Local, Free AI Context**: Chat with a highly contextual AI Mentor regarding your personal spending continuously, backed by local LLMs via Ollama. Say goodbye to expensive API keys and privacy policy concerns.
@@ -21,7 +21,7 @@
 
 ## 🌟 Comprehensive Feature Suite
 
-Finance Mentor AI encompasses over 15 interconnected features spanning the full lifecycle of personal finance management:
+Finance AI Dashboard encompasses over 15 interconnected features spanning the full lifecycle of personal finance management:
 
 ### 1. 📊 Main Dashboard & Smart Analytics
 - **Financial Pulse Score**: A unique 0–1000 radial scoring gauge reflecting your overall financial health.
@@ -55,7 +55,7 @@ Finance Mentor AI encompasses over 15 interconnected features spanning the full 
 
 ## 🏗 System Architecture
 
-The following graph outlines the client-side data flow and integration inside **Finance Mentor AI**:
+The following graph outlines the client-side data flow and integration inside **Finance AI Dashboard**:
 
 ```mermaid
 graph TD
