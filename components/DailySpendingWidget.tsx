@@ -55,15 +55,16 @@ const QuickExpenseModal: React.FC<QuickExpenseModalProps> = ({ onClose, onAdd })
       <div className="w-full max-w-sm glass-panel-blue border border-white/30 rounded-2xl p-6 animate-slide-up shadow-2xl">
         <div className="flex items-center justify-between mb-5">
           <h3 className="text-lg font-bold text-white">Quick Expense</h3>
-          <button onClick={onClose} className="p-2 hover:bg-white/10 rounded-full transition-colors">
+          <button onClick={onClose} aria-label="Close" className="p-2 hover:bg-white/10 rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none">
             <X size={18} className="text-gray-300" />
           </button>
         </div>
 
         <div className="space-y-4">
           <div>
-            <label className="text-xs text-gray-400 mb-1 block">Merchant / Description</label>
+            <label htmlFor="merchant" className="text-xs text-gray-400 mb-1 block">Merchant / Description</label>
             <input
+              id="merchant"
               type="text"
               value={merchant}
               onChange={e => setMerchant(e.target.value)}
@@ -72,8 +73,9 @@ const QuickExpenseModal: React.FC<QuickExpenseModalProps> = ({ onClose, onAdd })
             />
           </div>
           <div>
-            <label className="text-xs text-gray-400 mb-1 block">Amount (₹)</label>
+            <label htmlFor="amount" className="text-xs text-gray-400 mb-1 block">Amount (₹)</label>
             <input
+              id="amount"
               type="number"
               value={amount}
               onChange={e => setAmount(e.target.value)}
@@ -82,13 +84,15 @@ const QuickExpenseModal: React.FC<QuickExpenseModalProps> = ({ onClose, onAdd })
             />
           </div>
           <div>
-            <label className="text-xs text-gray-400 mb-2 block">Category</label>
+            <label id="category-group-label" className="text-xs text-gray-400 mb-2 block">Category</label>
             <div className="grid grid-cols-5 gap-2">
               {CATEGORIES.map(c => (
                 <button
                   key={c.name}
                   onClick={() => setCategory(c.name)}
-                  className={`flex flex-col items-center gap-1 p-2 rounded-xl border transition-all text-xs ${
+                  aria-pressed={category === c.name}
+                  aria-describedby="category-group-label"
+                  className={`flex flex-col items-center gap-1 p-2 rounded-xl border transition-all text-xs focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none ${
                     category === c.name
                       ? 'bg-cyan-500/30 border-cyan-400/60 text-cyan-300'
                       : 'bg-white/5 border-white/10 text-gray-400 hover:border-white/30'

@@ -1,0 +1,3 @@
+## 2025-03-05 - Missing Form Associations and ARIA Labels
+**Learning:** Found multiple instances where quick-add modals missed linking inputs with their labels (missing `htmlFor` and `id`) and lacked ARIA labels for icon-only close buttons. Also discovered that category grids using buttons didn't have `aria-pressed` nor a common `aria-describedby` connecting them to a group label.
+**Action:** Next time I encounter a modal or quick-add form, I will verify all inputs have associated labels, icon-only buttons have `aria-label`, and custom toggle groups utilize `aria-pressed` and `aria-describedby` for accessibility.
