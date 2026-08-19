@@ -152,8 +152,8 @@ ollama serve
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/Vortex4047/pbl-project.git
-   cd pbl-project
+   git clone https://github.com/Vortex4047/Finance_AI_Dashboard.git
+   cd Finance_AI_Dashboard
    ```
 
 2. **Install dependencies:**

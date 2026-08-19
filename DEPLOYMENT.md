@@ -97,31 +97,27 @@ Create a `netlify.toml` file in the root:
 
 ## GitHub Pages
 
-### Using gh-pages package
+### Using GitHub Actions (recommended)
 
 ```bash
-# Install gh-pages
-npm install --save-dev gh-pages
-
-# Add to package.json scripts
-"predeploy": "npm run build",
-"deploy": "gh-pages -d dist"
-
-# Update vite.config.ts
-export default defineConfig({
-  base: '/finance-mentor-ai/',
-  // ... rest of config
-})
-
-# Deploy
-npm run deploy
+# Workflow file used by this repository
+.github/workflows/deploy.yml
 ```
+
+The workflow:
+- installs dependencies with `npm ci`
+- runs `npm run build`
+- copies `dist/index.html` to `dist/404.html` for SPA route refresh support
+- deploys `dist` to GitHub Pages
 
 ### Manual Deployment
 
 ```bash
 # Build the project
 npm run build
+
+# Add SPA fallback page for client-side routes
+cp dist/index.html dist/404.html
 
 # Navigate to dist folder
 cd dist
@@ -132,7 +128,7 @@ git add -A
 git commit -m 'Deploy'
 
 # Push to gh-pages branch
-git push -f git@github.com:username/finance-mentor-ai.git main:gh-pages
+git push -f git@github.com:Vortex4047/Finance_AI_Dashboard.git main:gh-pages
 ```
 
 ---
