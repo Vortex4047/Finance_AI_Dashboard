@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { createHashRouter, Navigate } from 'react-router-dom';
 import App from "./App";
 import { RouteError } from './components/RouteError';
 import { RouteLoader } from './components/RouteLoader';
@@ -30,7 +30,7 @@ const withSuspense = (Component: React.LazyExoticComponent<React.ComponentType>)
   </Suspense>
 );
 
-export const router = createBrowserRouter(
+export const router = createHashRouter(
     [
         {
             path: "/",
